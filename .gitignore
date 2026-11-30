@@ -1,0 +1,28 @@
+# Fotos con niños e imágenes de terceros: se quedan en OneDrive
+brand/inspiracion/fotos-sede/*
+!brand/inspiracion/fotos-sede/LEEME-COMPLIANCE.md
+brand/inspiracion/instagram-actual/
+brand/inspiracion/referentes/
+brand/inspiracion/competidores/*
+!brand/inspiracion/competidores/links.md
+brand/inspiracion/no-queremos/
+# Videos y capturas
+05-video/originales/*
+!05-video/originales/.gitkeep
+05-video/referencias/*
+!05-video/referencias/.gitkeep
+05-video/terminados/*
+!05-video/terminados/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+# Conversaciones, comprimidos y secretos
+*.zip
+conversations/
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json

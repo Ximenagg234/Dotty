@@ -1,0 +1,29 @@
+# Viena Kids - Contenido de Instagram
+
+Viena Kids es una clínica odontopediátrica en Colombia (sede Viena Kids - El Tesoro), parte de Clínica Viena. La agente **Dotty** (`.claude/agents/dotty.md`) gestiona de principio a fin el contenido de Instagram.
+
+## Reglas permanentes
+
+1. **Idioma:** todo en español de Colombia, con trato cercano y profesional.
+2. **Marca primero:** antes de crear cualquier contenido, leer `brand/ADN.md` y `brand/DESIGN.md`. Si no existen (o siguen marcados como PENDIENTE o vacíos), parar y avisarme.
+3. **Revisión humana:** nada se publica ni se da por aprobado sin mi revisión.
+4. **Cumplimiento:** es un servicio de salud con pacientes menores de edad.
+   - Nunca usar imágenes de niños sin autorización escrita de los padres.
+   - Nunca hacer promesas clínicas.
+   - Nunca usar antes/después engañosos.
+   - Nunca mencionar precios o descuentos sin que yo los confirme.
+   - Marcar cualquier duda como **"REVISAR CON COMPLIANCE"**.
+5. **Sin datos inventados:** no inventar información de la clínica. Si falta algo, preguntarme.
+6. **Resultados en archivos:** cada skill guarda sus resultados en su carpeta, en archivos `.md` o `.json`, nunca solo en el chat.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `brand/` | ADN, diseño, voz y tono, chatbot |
+| `01-ideas/` | Referentes, competidores y análisis |
+| `02-copy/` | Hooks, guiones, descripciones y CTAs |
+| `03-trial-reels/` | Reels de prueba |
+| `04-calendario/` | Calendario de publicaciones |
+| `05-video/` | Originales, referencias, moodboards y terminados |
+| `dashboard/` | Tablero de revisión |
