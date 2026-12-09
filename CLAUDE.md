@@ -15,6 +15,7 @@ Viena Kids es una clínica odontopediátrica en Colombia (sede Viena Kids - El T
    - Marcar cualquier duda como **"REVISAR CON COMPLIANCE"**.
 5. **Sin datos inventados:** no inventar información de la clínica. Si falta algo, preguntarme.
 6. **Resultados en archivos:** cada skill guarda sus resultados en su carpeta, en archivos `.md` o `.json`, nunca solo en el chat.
+7. **Herramientas:** antes de editar video, revisar `INSTALACION.md`. Si falta algo, avisar y pedir permiso para instalarlo. Toda herramienta nueva se agrega a ese archivo.
 
 ## Estructura
 
