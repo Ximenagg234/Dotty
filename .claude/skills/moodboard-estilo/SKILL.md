@@ -71,3 +71,14 @@ Incluir: ideas del equipo aplicadas (y las no aplicadas, con el motivo), indicac
 | Guía y lámina | `05-video/moodboards/AAAA-MM-DD_tema.md` y `.png` |
 
 Guía con `Estado: PENDIENTE de revisión`. En el chat: rutas, decisiones principales y dudas. No aprobar.
+
+## 8. Cómo buscar referentes de edición (método del 4 dic 2026)
+1. Leer `brand/ADN.md`, `DESIGN.md`, `voz-y-tono.md` e `inspiracion/contexto.md`; si alguno está vacío o sin aprobar, avisar antes de seguir.
+2. Buscar en la web tres categorías, en español e inglés, priorizando Latinoamérica: (A) odontopediatría; (B) pediatría, psicología infantil y cuidado infantil; (C) formatos de edición de cualquier nicho.
+3. Consultas que sirvieron: "odontopediatra TikTok viral Colombia OR México niños POV consultorio"; "pediatric dentist puppet mascot TikTok first visit"; "pediatra reels Latinoamérica"; "psicóloga infantil Instagram reels crianza respetuosa"; "Instagram Reels editing trends <mes año>"; "how to edit viral Instagram reels captions cuts". Para hallar videos individuales, limitar los dominios a tiktok.com e instagram.com y nombrar al creador o formato.
+4. Sumar los reels ya observados en las auditorías de `01-ideas/analisis/`.
+5. Leer artículos y guías. TikTok e Instagram casi nunca cargan con lectura automática: no reintentar ni inventar.
+6. Solo enlaces vistos en una fuente; no construir URLs a partir de un nombre de usuario. Marcar evidencia (artículo, buscador, auditoría, guía) y cada deducción como (supuesto).
+7. Por referente: nombre, plataforma, enlace, lo que se sabe de la edición, puntaje ADN 1 a 5 con razón y riesgos (niños, promesas, antes y después, superlativos).
+8. Entregar `05-video/referencias/catalogo-referencias.md` (20 a 30 candidatos por categoría y puntaje), preselección de 8 a 10 técnicas en tabla, estilos a evitar y lista de 8 a 10 videos para que la persona los descargue. Dotty no descarga.
+9. Cuando estén los archivos en `05-video/referencias/`, analizarlos cuadro por cuadro con FFmpeg y corregir el catálogo.

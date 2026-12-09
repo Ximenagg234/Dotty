@@ -28,18 +28,38 @@ Si el pedido indica otra cosa, manda el pedido.
 ## 3. Guion de reel (20 a 30 s)
 Entre 50 y 75 palabras habladas.
 
-| Tiempo | Escena y plano | Lo que dice la doctora | Texto en pantalla |
-|---|---|---|---|
-| 0 a 3 s | | Gancho | |
-| 3 a 22 s | | 2 o 3 puntos | |
-| 22 a 30 s | | Cierre y un llamado | |
+Escribir por bloques, **sin tablas** (el tablero los lee así):
 
-Incluir: portada (máximo 6 palabras), qué se necesita grabar y lenguaje natural para decirlo en voz alta.
+```
+**Portada:** máximo 6 palabras
+
+### Escena 1 · 0 a 3 s
+- **Plano:** ...
+- **Dice:** ...
+- **En pantalla:** ...
+```
+
+Tres a cinco escenas: gancho (0 a 3 s), 2 o 3 puntos y cierre con un llamado. Indicar qué se necesita grabar, en lenguaje natural para decirlo en voz alta.
 
 ## 4. Carrusel
 - 5 a 7 láminas, formato 1080 x 1350.
 - Lámina 1: gancho. Intermedias: una idea cada una, máximo 25 palabras. Última: llamado a la acción.
-- Por lámina: título, texto, indicación visual y fondo según la plantilla del pilar en `DESIGN.md`.
+- Fondo según la plantilla del pilar en `DESIGN.md`. Bloques, sin tablas:
+
+```
+### Lámina 1 · Título
+- **Texto:** ...
+- **Visual:** ...
+```
+
+## Formato de ganchos
+
+```
+### Opción 1 · Pregunta · Recomendada
+Texto del gancho
+
+**Por qué la recomendada:** ...
+```
 
 ## 5. Descripción
 - Primera línea con el gancho; luego 2 a 4 frases cortas y un solo llamado.

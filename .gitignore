@@ -26,3 +26,10 @@ conversations/
 *.pem
 *.key
 .claude/settings.local.json
+# Imágenes o audios con personas reales y fotos de la sede: se quedan en OneDrive
+05-video/herramientas/pruebas-ia/
+05-video/moodboards/2026-12-07_muestra-estilo.png
+dashboard/media/*_portada.png
+brand/luma-estudio/fondos/
+brand/luma-estudio/muestras/video-luma-portada.png
+__pycache__/

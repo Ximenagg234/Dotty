@@ -51,6 +51,11 @@ Marca según `DESIGN.md`, uso cómodo en celular y lenguaje sencillo.
 - Entregar el enlace e instrucciones cortas para quien revisa.
 
 ## 6. Guardar en `dashboard/`
-`index.html`, `datos.json`, `revisiones.json`, `enlace.md` (URL y fecha) y `CAMBIOS.md`.
+`plantilla.html` (fuente), `construir.py`, `index.html` y `datos.json` (generados), `media/`, `revisiones.json`, `enlace.md` (URL y fecha) y `CAMBIOS.md`.
 
 En el chat: enlace, qué cambió, pendientes de revisión y lo que no se pudo probar.
+
+## 7. Estructura actual
+Pestañas: Calendario (lista y mes), Revisión (simulación de Instagram con portada, video, descripción, decisión y comentarios por segundo), Producción, Estudio Luma, Ideas y Métricas.
+
+Para actualizar: sincronizar (sección 4), `python -I dashboard/construir.py`, revisar capturas y publicar `index.html` y `media/` sobre la URL de `enlace.md`. Gráficas: solo datos con fuente y fecha.

@@ -1,0 +1,273 @@
+{
+  "actualizado": "2026-12-04",
+  "estado": "PENDIENTE de revisión",
+  "piezas": [
+    {
+      "id": "20261130-01",
+      "titulo": "Lo que descubres al entrar",
+      "pilar": "La magia por dentro",
+      "formato": "reel",
+      "fecha_publicacion": "2026-12-14",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-09",
+      "fecha_produccion_propuesta": null,
+      "estado": "copy_listo",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": false,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "revisar fondo (sin niños ni datos)."
+      ],
+      "archivos": [
+        "02-copy/ctas/2026-11-30_20261130-01_lo-que-descubres.md",
+        "02-copy/descripciones/2026-11-30_20261130-01_lo-que-descubres.md",
+        "02-copy/guiones/2026-11-30_20261130-01_lo-que-descubres.md",
+        "02-copy/hooks/2026-11-30_20261130-01_lo-que-descubres.md"
+      ],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-03",
+      "titulo": "Tu primer diente: ¿y ahora qué?",
+      "pilar": "Pequeños hábitos",
+      "formato": "carrusel",
+      "fecha_publicacion": "2026-12-16",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-11",
+      "fecha_produccion_propuesta": null,
+      "estado": "copy_listo",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": true,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "requiere revisión de odontopediatra (edad, flúor y cantidad)."
+      ],
+      "archivos": [
+        "02-copy/ctas/2026-11-30_20261130-03_primer-diente.md",
+        "02-copy/descripciones/2026-11-30_20261130-03_primer-diente.md",
+        "02-copy/guiones/2026-11-30_20261130-03_primer-diente.md",
+        "02-copy/hooks/2026-11-30_20261130-03_primer-diente.md"
+      ],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-05",
+      "titulo": "Frases que pueden asustar sin querer",
+      "pilar": "Papás tranquilos",
+      "formato": "reel",
+      "fecha_publicacion": "2026-12-18",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-11",
+      "fecha_produccion_propuesta": null,
+      "estado": "en_revision",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": true,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "requiere revisión de odontopediatra; no prometer ausencia de miedo o dolor."
+      ],
+      "archivos": [
+        "02-copy/ctas/2026-11-30_20261130-05_frases-que-asustan.md",
+        "02-copy/descripciones/2026-11-30_20261130-05_frases-que-asustan.md",
+        "02-copy/guiones/2026-11-30_20261130-05_frases-que-asustan.md",
+        "02-copy/hooks/2026-11-30_20261130-05_frases-que-asustan.md"
+      ],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-04",
+      "titulo": "Dulces de diciembre sin culpas",
+      "pilar": "Pequeños hábitos",
+      "formato": "carrusel",
+      "fecha_publicacion": "2026-12-21",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-16",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": true,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "requiere revisión de odontopediatra; sin alarmar ni culpar."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-11",
+      "titulo": "Un plan en familia en El Tesoro",
+      "pilar": "Tu plan en El Tesoro",
+      "formato": "carrusel",
+      "fecha_publicacion": "2026-12-23",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-18",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": false,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "no usar marcas de terceros sin permiso."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-07",
+      "titulo": "Tres preguntas a una odontopediatra",
+      "pilar": "Las doctoras",
+      "formato": "reel",
+      "fecha_publicacion": "2026-12-28",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-23",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": true,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "requiere revisión de odontopediatra; confirmar quién graba y sus credenciales."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-09",
+      "titulo": "Lo que dicen las familias",
+      "pilar": "Familias Viena",
+      "formato": "carrusel",
+      "fecha_publicacion": "2026-12-30",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-24",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": false,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "REVISAR CON COMPLIANCE: permiso para republicar nombre y texto; no editar el sentido."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-06",
+      "titulo": "Golpe en un diente: guárdalo",
+      "pilar": "Papás tranquilos",
+      "formato": "carrusel",
+      "fecha_publicacion": "2027-01-04",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-30",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": true,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "requiere revisión de odontopediatra antes de redactar (diente de leche y permanente se manejan distinto). Falta el protocolo fuera de horario."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-02",
+      "titulo": "Cómo se prepara la magia",
+      "pilar": "La magia por dentro",
+      "formato": "reel",
+      "fecha_publicacion": "2027-01-06",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-31",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": false,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "confirmar los rituales reales; sin instrumentos en primer plano."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-10",
+      "titulo": "La pregunta que más nos hacen",
+      "pilar": "Familias Viena",
+      "formato": "reel",
+      "fecha_publicacion": "2027-01-08",
+      "hora": "12:00",
+      "fecha_limite_revision": "2026-12-31",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": true,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "confirmar que es la pregunta más frecuente antes de usar el gancho; requiere revisión de odontopediatra. Intención de venta."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-08",
+      "titulo": "Por qué elegí cuidar sonrisas pequeñas",
+      "pilar": "Las doctoras",
+      "formato": "reel",
+      "fecha_publicacion": "2027-01-13",
+      "hora": "12:00",
+      "fecha_limite_revision": "2027-01-08",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": false,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "confirmar equipo actual; la historia debe ser contada por ella."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    },
+    {
+      "id": "20261130-12",
+      "titulo": "Cómo llegar a la Torre Médica 2",
+      "pilar": "Tu plan en El Tesoro",
+      "formato": "reel",
+      "fecha_publicacion": "2027-01-15",
+      "hora": "12:00",
+      "fecha_limite_revision": "2027-01-08",
+      "fecha_produccion_propuesta": null,
+      "estado": "idea",
+      "fecha_en_riesgo": false,
+      "requiere_odontopediatra": false,
+      "visto_bueno_odontopediatra": null,
+      "alertas": [
+        "confirmar permiso del centro comercial para grabar; sin rostros de terceros. Intención de venta."
+      ],
+      "archivos": [],
+      "comentarios": [],
+      "aprobado_por": null,
+      "fecha_aprobacion": null
+    }
+  ]
+}
