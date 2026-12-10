@@ -61,7 +61,7 @@ def estrella(d, x, y, r, col):
     pts = [(x + math.cos(math.pi / 4 * k - math.pi / 2) * (r if k % 2 == 0 else r * .28), y + math.sin(math.pi / 4 * k - math.pi / 2) * (r if k % 2 == 0 else r * .28)) for k in range(8)]
     d.polygon(pts, fill=col)
 
-fuente = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 64)
+fuente = ImageFont.truetype(next(f for f in ["C:/Windows/Fonts/segoeuib.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"] if pathlib.Path(f).exists()), 64)
 corte = min(range(30, 60), key=lambda i: sum(env(j) for j in (i - 1, i, i + 1)))
 FRASES = [(0, corte, "¡Hola! Soy Luma."), (corte, N, "Hoy vamos a tu ritmo.")]
 

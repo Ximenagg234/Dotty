@@ -10,7 +10,9 @@ W = pathlib.Path(sys.argv[1]); T = W / "v2"; T.mkdir(parents=True, exist_ok=True
 SAL = V / "terminados"; BASE = "2026-12-04_PRUEBA-01_tres-aliados_v2"
 LOGO = V.parent / "brand/inspiracion/marca/logo.png"
 EDGE = next(p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if pathlib.Path(p).exists())
+                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if pathlib.Path(p).exists())
 FPS, ANCHO, ALTO = 30, 1080, 1920
 def ff(*a): subprocess.run(["ffmpeg", "-y", "-v", "error", *map(str, a)], check=True, timeout=900)
 

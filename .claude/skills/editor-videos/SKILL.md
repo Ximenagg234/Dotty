@@ -45,7 +45,7 @@ Leer y aplicar `05-video/moodboards/2026-12-09_estilo-aprobado.md`: fondo desenf
 - Salida: 1080 x 1920, MP4 H.264, audio AAC, 30 fps; 20 a 30 s salvo pedido.
 - Respetar las zonas seguras, colores y letras de `DESIGN.md`. Si faltan las fuentes en el equipo, pedir permiso para descargarlas; no sustituirlas sin avisar.
 - Subtítulos Nunito SemiBold, mínimo 48 px, texto en tinta sobre caja clara. Transcribir lo que se dice; si no hay cómo transcribir con fidelidad, usar el guion y pedir verificación.
-- Transcribir en el computador con `"$USERPROFILE/.dotty/venv/Scripts/python.exe" 05-video/herramientas/transcribir.py video.mp4 salida.json` (faster-whisper, modelo small, tiempos por palabra). Corregir el texto contra el guion y revisar palabras con confianza baja.
+- Transcribir en el computador con `"$HOME/.dotty/venv/Scripts/python.exe" 05-video/herramientas/transcribir.py video.mp4 salida.json` (en Mac: `"$HOME/.dotty/venv/bin/python"`) (faster-whisper, modelo small, tiempos por palabra). Corregir el texto contra el guion y revisar palabras con confianza baja.
 - No cortar frases de forma que cambien su sentido.
 - Fundidos cortos, destellos en máximo dos momentos, sin parpadeos fuertes.
 - Voz clara; música por debajo y solo con licencia confirmada para uso comercial en Instagram.

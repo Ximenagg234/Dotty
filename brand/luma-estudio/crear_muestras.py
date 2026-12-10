@@ -3,7 +3,9 @@ import pathlib, shutil, subprocess, tempfile, urllib.parse
 A = pathlib.Path(__file__).resolve().parent
 S = A / "muestras"; S.mkdir(exist_ok=True)
 EDGE = next(p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if pathlib.Path(p).exists())
+                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if pathlib.Path(p).exists())
 T = pathlib.Path(tempfile.mkdtemp())
 uri = lambda p: p.resolve().as_uri()
 LUMA, FONDO, LOGO = uri(A / "luma-recorte.png"), uri(A / "fondos/sede-juego.png"), uri(A.parent / "inspiracion/marca/logo.png")

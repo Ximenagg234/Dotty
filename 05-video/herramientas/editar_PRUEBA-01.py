@@ -7,7 +7,9 @@ SAL = V / "terminados"
 BASE = "2026-12-04_PRUEBA-01_tres-aliados_v1"
 LOGO = (V.parent / "brand/inspiracion/marca/logo.png").as_uri()
 EDGE = next(p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if pathlib.Path(p).exists())
+                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if pathlib.Path(p).exists())
 T = pathlib.Path(__import__("sys").argv[1]).parent / "tmp"; T.mkdir(exist_ok=True)
 
 CSS = """<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">

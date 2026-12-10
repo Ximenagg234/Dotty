@@ -11,7 +11,8 @@ def correr(*a):
     return subprocess.run(["ffmpeg", "-hide_banner", "-y", *map(str, a)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stderr
 
 IA = pathlib.Path.home() / ".dotty/tools"
-ESR = IA / "realesrgan/realesrgan-ncnn-vulkan.exe"; DF = IA / "deepfilter/deep-filter.exe"
+EXT = ".exe" if sys.platform == "win32" else ""
+ESR = IA / f"realesrgan/realesrgan-ncnn-vulkan{EXT}"; DF = IA / f"deepfilter/deep-filter{EXT}"
 
 def voz_ia(clip, tmp):
     """Quita el ruido de la voz con DeepFilterNet. Devuelve el wav limpio."""

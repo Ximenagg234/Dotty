@@ -18,11 +18,13 @@ En OneDrive, compartir estas 6 carpetas con **permiso de edición** y solo con e
 1. En OneDrive web, "Compartido conmigo": en cada carpeta, **Agregar acceso directo a Mis archivos**.
 2. Poner las 6 dentro de una carpeta llamada `Viena-Compartido`, sin cambiarles el nombre.
 3. Clic derecho sobre ella → **Mantener siempre en este dispositivo** (unos 500 MB).
-4. En la carpeta del repositorio (clonado **fuera** de OneDrive, por ejemplo en `C:\Dotty`):
+4. Clonar el repositorio **fuera** de OneDrive (Windows: `C:\Dotty`; Mac: `~/Dotty`) y, dentro de esa carpeta, correr el script. Detecta solo si es Windows o Mac y busca `Viena-Compartido`:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\conectar_onedrive.ps1 -Compartidas "$env:OneDrive\Viena-Compartido"
 ```
+python conectar_onedrive.py
+```
+
+En Mac el comando es `python3`. Si no encuentra la carpeta, agregar su ruta al final entre comillas.
 
 El script no borra nada: lo que había queda en carpetas terminadas en `_antes`.
 

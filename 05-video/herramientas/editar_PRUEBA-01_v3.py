@@ -11,7 +11,9 @@ W = pathlib.Path(sys.argv[1]); T = W / "v3"; T.mkdir(parents=True, exist_ok=True
 SAL = V / "terminados"; BASE = "2026-12-07_PRUEBA-01_tres-aliados_v3"
 LOGO = V.parent / "brand/inspiracion/marca/logo.png"
 EDGE = next(p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if pathlib.Path(p).exists())
+                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if pathlib.Path(p).exists())
 FPS, AN, AL = 30, 1080, 1920
 GRADO = ("hqdn3d=2:2:3:3,scale=1080:1920:flags=lanczos,unsharp=5:5:0.55,eq=brightness=0.05:contrast=1.06:saturation=1.12:gamma=1.06,"
          "colorbalance=rm=0.03:bs=0.05:bm=0.035:bh=0.03,vignette=PI/9")

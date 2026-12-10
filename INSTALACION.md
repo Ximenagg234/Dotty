@@ -1,6 +1,8 @@
 # Instalación de Dotty
 
-Todo lo que necesita Dotty para funcionar en un computador nuevo (Windows).
+Todo lo que necesita Dotty para funcionar en un computador nuevo, **Windows o Mac**. Dotty: detecta primero el sistema operativo y usa los pasos que correspondan.
+
+Las secciones 1 a 6 muestran Windows; las diferencias de Mac están en la sección 7.
 
 **Regla para Dotty:** antes de editar video, revisa que esto esté instalado. Si falta algo, avisa y pide permiso para instalarlo. Si empiezas a usar una herramienta nueva, agrégala aquí.
 
@@ -79,3 +81,36 @@ Get-ChildItem "$env:USERPROFILE\.dotty\tools" -Recurse -Include *.exe,*.onnx
 ```
 
 Se recomienda tener al menos 5 GB libres en disco: cada video usa cerca de 1,5 GB temporales.
+
+## 7. En Mac
+
+**Programas** (con Homebrew, https://brew.sh). En lugar de Edge sirve Google Chrome.
+
+```
+brew install git python@3.11 ffmpeg
+brew install --cask google-chrome
+```
+
+**Librerías de Python:**
+
+```
+python3.11 -m venv ~/.dotty/venv
+~/.dotty/venv/bin/python -m pip install pillow==13.0.0 numpy==2.4.6 onnxruntime==1.32.0 faster-whisper==1.2.1 rembg==2.0.89 edge-tts==7.4.2
+python3 -m pip install pillow numpy
+```
+
+Si el último comando da error "externally-managed-environment", correr `preparar_clips.py` con `~/.dotty/venv/bin/python`.
+
+**Herramientas de IA**, en `~/.dotty/tools`, sin `.exe`:
+
+| Ruta | Descarga |
+|---|---|
+| `rvm/rvm_resnet50_fp32.onnx` | El mismo enlace de la sección 3 |
+| `deepfilter/deep-filter` | Release v0.5.6, archivo `apple-darwin` (`aarch64` para chip Apple, `x86_64` para Intel) |
+| `realesrgan/realesrgan-ncnn-vulkan` y `models/` | Release v0.2.5.0, el zip `ncnn-vulkan` de macOS |
+
+Después de descargarlas: `chmod +x ~/.dotty/tools/deepfilter/deep-filter ~/.dotty/tools/realesrgan/realesrgan-ncnn-vulkan`. Si macOS las bloquea, la persona debe permitirlas en Ajustes → Privacidad y seguridad.
+
+**Comprobar:** `ffmpeg -version` y `~/.dotty/venv/bin/python -c "import PIL, numpy, onnxruntime, faster_whisper, rembg; print('Todo listo')"`.
+
+Los pasos de Mac aún no se han probado en un Mac real.

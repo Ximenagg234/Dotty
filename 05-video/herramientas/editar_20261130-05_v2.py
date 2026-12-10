@@ -11,7 +11,9 @@ W = pathlib.Path(sys.argv[1]); T = W / "v06"; T.mkdir(parents=True, exist_ok=Tru
 SAL = V / "terminados"; BASE = "2026-12-09_20261130-05_frases-que-asustan_v2"
 LOGO = V.parent / "brand/inspiracion/marca/logo.png"
 EDGE = next(p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if pathlib.Path(p).exists())
+                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"] if pathlib.Path(p).exists())
 FPS, AN, AL = 30, 1080, 1920
 GRADO = "scale=1080:1920,eq=brightness=0.06:contrast=0.95:saturation=0.99:gamma=1.07,colorbalance=rm=0.025:gm=-0.025:bm=0.055:rh=0.01:gh=-0.015:bh=0.045:bs=0.05,vignette=PI/14"
 def ff(*a): subprocess.run(["ffmpeg", "-y", "-v", "error", *map(str, a)], check=True, timeout=900)
@@ -61,7 +63,7 @@ def S_(nombre, px, x, y, a, b, rot=0, flota=14):
 def numero(n, x, y, a, b, color):
     im = Image.new("RGBA", (170, 170)); d = ImageDraw.Draw(im)
     d.ellipse([10, 10, 160, 160], fill=color, outline=(255, 255, 255, 255), width=9)
-    f = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 90); d.text((85, 80), str(n), font=f, fill=(255, 255, 255, 255), anchor="mm")
+    f = ImageFont.truetype(next(f for f in ["C:/Windows/Fonts/segoeuib.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"] if pathlib.Path(f).exists()), 90); d.text((85, 80), str(n), font=f, fill=(255, 255, 255, 255), anchor="mm")
     return dict(im=im, x=x, y=y, a=a, b=b, anim="pop", flota=10)
 def E(im, x, y, a, b, anim="foco", **k): return dict(im=im, x=x, y=y, a=a, b=b, anim=anim, **k)
 def componer(cv, im, x, y):
