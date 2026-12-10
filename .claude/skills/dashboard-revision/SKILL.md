@@ -56,6 +56,6 @@ Marca según `DESIGN.md`, uso cómodo en celular y lenguaje sencillo.
 En el chat: enlace, qué cambió, pendientes de revisión y lo que no se pudo probar.
 
 ## 7. Estructura actual
-Pestañas: Calendario (lista y mes), Revisión (simulación de Instagram con portada, video, descripción, decisión y comentarios por segundo), Producción, Estudio Luma, Ideas y Métricas.
+Pestañas: Calendario (lista y mes), Editar (subir clips, pedir edición, preview y descargas; ver `dashboard/PROCESAR-PEDIDOS.md`), Revisión (simulación de Instagram con portada, video, descripción, decisión y comentarios por segundo), Producción, Estudio Luma, Ideas y Métricas.
 
 Para actualizar: sincronizar (sección 4), `python -I dashboard/construir.py`, revisar capturas y publicar `index.html` y `media/` sobre la URL de `enlace.md`. Gráficas: solo datos con fuente y fecha.

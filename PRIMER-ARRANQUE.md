@@ -8,5 +8,5 @@ Dotty sigue estos pasos en orden, pidiendo permiso antes de instalar, descargar 
 2. Instalar lo que falte según `INSTALACION.md` y comprobarlo.
 3. Conectar las carpetas de OneDrive según `COMPARTIR-ONEDRIVE.md` (la persona primero debe haber aceptado las carpetas).
 4. Comprobar que existan los videos en `05-video/originales/`.
-5. Crear el tablero según `dashboard/CREAR-TABLERO.md`.
+5. Crear el tablero según `dashboard/CREAR-TABLERO.md`, incluida la revisión automática cada 15 minutos (`dashboard/REVISION-AUTOMATICA.md`).
 6. Resumir: qué funciona, qué falta y 3 cosas que se pueden pedir.
