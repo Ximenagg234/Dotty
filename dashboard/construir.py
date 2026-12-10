@@ -29,31 +29,33 @@ def limite(fecha):
     return d.isoformat()
 
 
-ideas_md = leer(R / "01-ideas/2026-11-30_ideas.md")
-puntos = {}
-for linea in ideas_md.splitlines():
-    if linea.startswith("| 20261130-"):
-        c = [x.strip().strip("*") for x in linea.strip("|").split("|")]
-        puntos[c[0]] = {"comunidad": int(c[4]), "marca": int(c[5]), "facilidad": int(c[6]), "total": int(c[7])}
+# Lee todas las tandas de ideas (01-ideas/AAAA-MM-DD_ideas.md, y -2 si hay dos el mismo día)
+puntos, ideas = {}, {}
+for archivo in sorted((R / "01-ideas").glob("*_ideas*.md")):
+    ideas_md = leer(archivo)
+    for linea in ideas_md.splitlines():
+        if re.match(r"\| \d{8}-\d+ ", linea):
+            c = [x.strip().strip("*") for x in linea.strip("|").split("|")]
+            puntos[c[0]] = {"comunidad": int(c[4]), "marca": int(c[5]), "facilidad": int(c[6]), "total": int(c[7])}
+    for bloque in re.split(r"(?m)^### ", ideas_md)[1:]:
+        cab, cuerpo = bloque.split("\n", 1)
+        pa = re.search(r"\*\*Pilar / audiencia / formato:\*\*\s*(.+)", cuerpo)
+        if not re.match(r"\d{8}-\d+ ·", cab) or not pa:
+            continue
+        iid, titulo = [x.strip() for x in cab.split("·", 1)]
 
-ideas = {}
-for bloque in re.split(r"(?m)^### ", ideas_md)[1:]:
-    cab, cuerpo = bloque.split("\n", 1)
-    iid, titulo = [x.strip() for x in cab.split("·", 1)]
+        def campo(nombre):
+            m = re.search(r"\*\*" + nombre + r":\*\*\s*(.+?)(?=\s*\*\*[^*]+:\*\*|\n- |\n\n|\Z)", cuerpo, re.S)
+            return m.group(1).replace("**", "").strip() if m else ""
 
-    def campo(nombre):
-        m = re.search(r"\*\*" + nombre + r":\*\*\s*(.+?)(?=\s*\*\*[^*]+:\*\*|\n- |\n\n|\Z)", cuerpo, re.S)
-        return m.group(1).replace("**", "").strip() if m else ""
-
-    pa = re.search(r"\*\*Pilar / audiencia / formato:\*\*\s*(.+)", cuerpo).group(1)
-    pilar, audiencia, formato = [x.strip(" .") for x in pa.split("·")]
-    alertas = re.search(r"\*\*Alertas:\*\*\s*(.+)", cuerpo)
-    ideas[iid] = {"id": iid, "titulo": titulo, "pilar": pilar, "audiencia": audiencia,
-                  "formato": "reel" if "reel" in formato else "carrusel",
-                  "gancho": campo("Gancho").strip('"'), "desarrollo": campo("Desarrollo"),
-                  "llamado": campo("Llamado").strip('"'),
-                  "alertas": alertas.group(1).replace("**", "") if alertas else "",
-                  "puntos": puntos[iid]}
+        pilar, audiencia, formato = [x.strip(" .") for x in pa.group(1).split("·")]
+        alertas = re.search(r"\*\*Alertas:\*\*\s*(.+)", cuerpo)
+        ideas[iid] = {"id": iid, "titulo": titulo, "pilar": pilar, "audiencia": audiencia,
+                      "formato": "reel" if "reel" in formato else "carrusel",
+                      "gancho": campo("Gancho").strip('"'), "desarrollo": campo("Desarrollo"),
+                      "llamado": campo("Llamado").strip('"'),
+                      "alertas": alertas.group(1).replace("**", "") if alertas else "",
+                      "puntos": puntos[iid]}
 
 ruta_cal = R / "04-calendario/calendario.json"
 if ruta_cal.exists():

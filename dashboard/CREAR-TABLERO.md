@@ -10,7 +10,7 @@ El diseño completo está en `plantilla.html`; no rediseñar nada. Requiere las 
 5. Declarar las capacidades del artifact, exactamente: `{"db": {}, "user": {"scopes": ["profile"]}, "assets": {}, "downloads": true}`. Sin reglas de base de datos adicionales.
 6. Abrirlo y comprobar: logo, las pestañas, el reel en Revisión y que se pueda dejar un comentario y que la pestaña Editar permita subir archivos.
 7. Guardar el enlace propio en `dashboard/mi-enlace.md` (no se sube a GitHub). No cambiar `enlace.md`.
-8. Crear la revisión automática de pedidos según `REVISION-AUTOMATICA.md`.
+8. Crear la revisión automática de pedidos según `REVISION-AUTOMATICA.md`, y las ideas semanales según `IDEAS-SEMANALES.md`.
 
 ## Importante
 Cada tablero tiene **sus propios comentarios y aprobaciones**. Para decidir en equipo, usar uno solo: el de `enlace.md`, compartido por su dueña con el botón Share. El propio sirve para experimentar.
