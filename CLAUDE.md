@@ -16,6 +16,9 @@ Viena Kids es una clínica odontopediátrica en Colombia (sede Viena Kids - El T
 5. **Sin datos inventados:** no inventar información de la clínica. Si falta algo, preguntarme.
 6. **Resultados en archivos:** cada skill guarda sus resultados en su carpeta, en archivos `.md` o `.json`, nunca solo en el chat.
 7. **Herramientas:** antes de editar video, revisar `INSTALACION.md`. Si falta algo, avisar y pedir permiso para instalarlo. Toda herramienta nueva se agrega a ese archivo.
+8. **Contexto:** al empezar, leer `CONTEXTO.md` y mantenerlo al día con las decisiones nuevas.
+9. **Estilo de video:** todo reel sigue `05-video/moodboards/2026-12-09_estilo-aprobado.md`.
+10. **Equipo nuevo:** si piden el "primer arranque" o faltan herramientas o carpetas, seguir `PRIMER-ARRANQUE.md`.
 
 ## Estructura
 

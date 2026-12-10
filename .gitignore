@@ -33,3 +33,5 @@ dashboard/media/*_portada.png
 brand/luma-estudio/fondos/
 brand/luma-estudio/muestras/video-luma-portada.png
 __pycache__/
+*_antes/
+dashboard/mi-enlace.md

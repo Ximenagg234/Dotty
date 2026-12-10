@@ -11,6 +11,9 @@ description: Úsala cuando haya que editar o generar videos de Viena Kids a part
 - **Subtítulos:** frases cortas, una o dos líneas, estilo sereno.
 - **Entrega:** video MP4 vertical, portada y ficha de edición.
 
+## Estilo aprobado (regla)
+Leer y aplicar `05-video/moodboards/2026-12-09_estilo-aprobado.md`: fondo desenfocado, toque infantil sin recargar, música CC0 y portada que anticipe el tema. Partir de `05-video/herramientas/editar_20261130-05_v2.py`. Prevalece sobre las pautas generales de abajo en subtítulos y tipografías.
+
 ## 1. Antes de editar
 1. Leer `brand/ADN.md`, `brand/DESIGN.md` y `brand/voz-y-tono.md`. Si `ADN.md` o `DESIGN.md` no existen, están vacíos o su línea **Estado** dice PENDIENTE: parar y avisar.
 2. Leer `05-video/ideas-edicion.md`, las ideas del pedido, el guion en `02-copy/guiones/` y la guía en `05-video/moodboards/`. Anotar en ese archivo las ideas que lleguen por chat.
