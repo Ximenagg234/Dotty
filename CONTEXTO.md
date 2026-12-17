@@ -27,3 +27,6 @@ Ver `04-calendario/calendario.json`. El reel 20261130-05 v2 está pendiente de r
 
 ## Tablero
 Diseño aprobado en `dashboard/plantilla.html`. Para crearlo en otra cuenta: `dashboard/CREAR-TABLERO.md`.
+
+## Automatizaciones (17 dic 2026)
+Tareas programadas en cada computador (ver `dashboard/REVISION-AUTOMATICA.md`): pedidos cada 15 minutos, ideas los lunes, resumen los viernes. Dotty aprende de `brand/aprendizajes.md` y `06-resultados/`; revisa riesgos con `revisor-compliance`; las guías de grabación están en `05-video/guias-grabacion/`.

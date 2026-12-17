@@ -19,7 +19,10 @@ Viena Kids es una clínica odontopediátrica en Colombia (sede Viena Kids - El T
 8. **Contexto:** al empezar, leer `CONTEXTO.md` y mantenerlo al día con las decisiones nuevas.
 9. **Estilo de video:** todo reel sigue `05-video/moodboards/2026-12-09_estilo-aprobado.md`.
 10. **Equipo nuevo:** si piden el "primer arranque" o faltan herramientas o carpetas, seguir `PRIMER-ARRANQUE.md`.
-11. **Pedidos del tablero:** si piden "edita lo pendiente", seguir `dashboard/PROCESAR-PEDIDOS.md`.
+11. **Aprendizajes:** antes de ideas, textos o video, leer `brand/aprendizajes.md`. Solo se agregan reglas confirmadas por una persona.
+12. **Antes de pasar una pieza a revisión:** correr la skill `revisor-compliance`. Nunca marca algo como aprobado.
+13. **Tareas automáticas:** no hacer preguntas ni usar skills de planeación (por ejemplo superpowers); seguir el archivo de instrucciones de la tarea.
+14. **Pedidos del tablero:** si piden "edita lo pendiente", seguir `dashboard/PROCESAR-PEDIDOS.md`.
 
 ## Estructura
 
@@ -32,3 +35,5 @@ Viena Kids es una clínica odontopediátrica en Colombia (sede Viena Kids - El T
 | `04-calendario/` | Calendario de publicaciones |
 | `05-video/` | Originales, referencias, moodboards y terminados |
 | `dashboard/` | Tablero de revisión |
+| `06-resultados/` | Resultados reales de lo publicado |
+| `07-comunidad/` | Borradores de respuesta a comentarios |
