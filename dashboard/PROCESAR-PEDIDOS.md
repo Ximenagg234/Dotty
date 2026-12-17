@@ -29,6 +29,8 @@ Sin `autorizacion: true`, no editar. Única excepción: `origen: "revision"`, po
 
 ## 4. Editar
 Seguir la skill `editor-videos` completa y el estilo aprobado (`05-video/moodboards/2026-12-09_estilo-aprobado.md`). Si el pedido trae `anterior`, es una nueva versión: partir del script y la ficha de la anterior y aplicar la `nota`. Escribir el texto para publicar con la skill `copywriter`. No sobrescribir versiones.
+Leer antes `brand/aprendizajes.md`. Si el pedido trae `extras` (`tiktok`, `carrusel`, `historias`, `varianteB`), preparar también esas piezas con la skill `reutilizador` y subirlas como parte del resultado (mencionarlas en `mensaje`; los archivos extra quedan en `05-video/terminados/`).
+Antes de entregar, correr la skill `revisor-compliance` y resumir sus señales y lo que falta en `mensaje`.
 
 ## 5. Entregar en el tablero
 1. Subir con `upload_asset` la portada y el MP4 final en máxima calidad. Si el MP4 pesa más de 30 MB, partirlo en trozos de 19 MB (nombres `.mp4`) y subirlos en orden.
@@ -39,6 +41,9 @@ Seguir la skill `editor-videos` completa y el estilo aprobado (`05-video/moodboa
 
 ## Si algo falla o falta
 Poner `estado: "error"` y en `mensaje` explicar en palabras sencillas qué falta. No dejar el pedido en `editando`.
+
+## Aprendizaje
+Si el pedido es `origen: "revision"` (cambios pedidos), agregar el cambio como **propuesta** en `brand/aprendizajes.md` (sección "Propuestas por confirmar"), sin tocar las confirmadas.
 
 ## Nunca
 Aprobar, publicar en redes, compartir el tablero, borrar archivos o comentarios, hacer commits o instalar programas.

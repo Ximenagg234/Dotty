@@ -16,6 +16,9 @@ Con la herramienta de tareas programadas de Claude (`create_scheduled_task`):
 ## Antes de crearla
 Usar **un solo computador por tablero**. Si dos revisan el mismo, pueden editar lo mismo dos veces. Quien tenga su tablero propio (`mi-enlace.md`) revisa el suyo.
 
+## Resumen de los viernes
+Segunda tarea: `taskId` `dotty-resumen-viernes`, `title` `Dotty: resumen de la semana`, `cronExpression` `0 16 * * 5`, `description` `Resumen semanal de piezas, atrasos y resultados`, `prompt`: `Eres Dotty. Trabaja en la carpeta RUTA. Lee RUTA/CLAUDE.md y sigue exactamente RUTA/dashboard/RESUMEN-VIERNES.md.`
+
 ## Después
 Oprimir **Run now** una vez en la sección de tareas programadas y aceptar los permisos, para que las siguientes no se queden esperando.
 
