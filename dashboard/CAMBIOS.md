@@ -7,3 +7,4 @@
 - 10 dic 2026: pestaña Editar (subida de videos, botón Editar, preview, descargas, copiar texto) y revisión automática cada 15 minutos.
 - 10 dic 2026: ideas nuevas cada lunes; la pestaña Ideas lee todas las tandas.
 - 10 dic 2026: la revisión automática también atiende los "Pedir cambios" de Revisión.
+- 17 dic 2026: resultados reales en Métricas, "Sacar también" en Editar, guía de grabación en Producción, resumen de los viernes.

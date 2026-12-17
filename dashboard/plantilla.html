@@ -149,7 +149,7 @@ const NOMBRES={idea:'Idea',copy_listo:'Textos listos',en_produccion:'En producci
 const TABS=['Calendario','Editar','Revisión','Producción','Estudio Luma','Ideas','Métricas'];
 const ICONO={'Editar':'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>','Calendario':'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>','Revisión':'<path d="M20 6 9 17l-5-5"/>','Producción':'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/>','Estudio Luma':'<path d="m12 3 2.3 5.7L20 11l-5.7 2.3L12 19l-2.3-5.7L4 11l5.7-2.3z"/>','Ideas':'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>','Métricas':'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 const CAB={'Editar':['Sube tu video y <em>listo</em>','Sube los clips, toca Editar y Dotty te devuelve el video, la portada y el texto.'],'Calendario':['Lo que se publica y <em>cuándo</em>','Tus piezas planeadas, con fecha y estado. Toca una para revisarla.'],'Revisión':['Revisa y <em>decide</em>','Mira la pieza como se vería en Instagram y aprueba o pide cambios.'],'Producción':['De la grabación a la <em>aprobación</em>','Qué falta grabar y cómo llega cada video al tablero.'],'Estudio Luma':['Estudio <em>Luma</em>','Muestras de la mascota. Aún en validación: no publicar.'],'Ideas':['Banco de <em>ideas</em>','Ordenadas por puntaje. Marca tus favoritas.'],'Métricas':['Cómo vamos <em>y qué sigue</em>','Estado de las piezas y referencias del mercado.']};
-const S={tab:'Calendario',modo:'lista',mes:'2026-12',pieza:(D.piezas.find(p=>p.media&&p.media.video)||D.piezas[0]).id,luma:D.luma[0].id,decisiones:{},comentarios:[],pedidos:[],assets:null,descargas:null,form:{pieza:'',archivos:[],carpeta:false,permiso:false,enviando:''},favoritas:{},db:null,yo:null,puede:true,nombres:{},local:{},error:''};
+const S={tab:'Calendario',modo:'lista',mes:'2026-12',pieza:(D.piezas.find(p=>p.media&&p.media.video)||D.piezas[0]).id,luma:D.luma[0].id,decisiones:{},comentarios:[],pedidos:[],resultados:[],assets:null,descargas:null,form:{pieza:'',archivos:[],carpeta:false,permiso:false,enviando:'',extras:{}},favoritas:{},db:null,yo:null,puede:true,nombres:{},local:{},error:''};
 const $=(t,a={},...h)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k.startsWith('on'))e[k]=v;else if(k==='text')e.textContent=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}e.append(...h.flat(9).filter(x=>x!==0&&x!==false&&x!=null&&x!==''));return e};
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const LARGO=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -270,7 +270,7 @@ function produccion(){
     $('ol',{class:'pasos'},[['Grabas','Sigues el guion de la pieza.'],['Subes','Copias los clips en la carpeta de esa pieza, desde OneDrive.'],['Anotas','Llenas la nota: qué cambió y tu idea de edición.'],['Pides','En Claude: “Dotty, edita el video” y el ID.'],['Revisan','Video y portada aparecen en Revisión para aprobar.']].map(([t,d])=>$('li',{},$('h3',{text:t}),d))),
     $('div',{class:'aviso',text:'La carpeta le indica a Dotty qué guion se grabó. También puedes subirlos en la pestaña Editar: Dotty revisa los pedidos cada 15 minutos mientras el computador esté prendido y Claude abierto.'}),
     $('div',{class:'rejilla'},reels.map(p=>caja($('div',{class:'junto'},chip(corta(p.fecha_publicacion)),chip(p.media.video?'Editado':p.clips?p.clips+' clips recibidos':'Sin grabar',p.media.video?'aprobada':'copy_listo')),
-      $('h3',{text:p.titulo}),$('small',{text:'Carpeta donde van los clips:'}),$('code',{text:p.carpeta}),$('small',{text:'ID: '+p.id+(p.textos.escenas.length?' · guion listo':' · guion pendiente')}),$('div',{},$('button',{onclick:()=>abrir(p),text:'Ver guion'})))))];
+      $('h3',{text:p.titulo}),$('small',{text:'Carpeta donde van los clips:'}),$('code',{text:p.carpeta}),$('small',{text:'ID: '+p.id+(p.textos.escenas.length?' · guion listo':' · guion pendiente')}),p.guia&&$('details',{},$('summary',{text:'Ver la guía de grabación'}),$('div',{class:'ig-texto',text:p.guia})),$('div',{},$('button',{onclick:()=>abrir(p),text:'Ver guion'})))))];
 }
 function estudio(){
   const p=D.luma.find(x=>x.id===S.luma);
@@ -282,6 +282,28 @@ function estudio(){
 function ideas(){const tanda=i=>i.id.slice(0,8),ultima=D.ideas.map(tanda).sort().pop();return[$('p',{text:D.ideas.length+' ideas, las más recientes primero. Los puntajes (máximo 9) son estimaciones para ordenar.'}),
   $('div',{class:'rejilla'},D.ideas.slice().sort((a,b)=>tanda(b).localeCompare(tanda(a))||b.puntos.total-a.puntos.total).map(i=>{const f=S.favoritas[i.id]?.favorita;return caja($('div',{class:'junto'},tanda(i)===ultima&&D.ideas.some(x=>tanda(x)!==ultima)&&chip('Nueva','aprobada'),chip(i.puntos.total+' de 9'),chip(i.formato),f&&chip('Favorita','salud')),$('h3',{text:i.titulo}),$('div',{text:'“'+i.gancho+'”'}),$('small',{text:i.pilar+' · '+i.desarrollo}),$('div',{},$('button',{disabled:!S.puede,onclick:()=>guardar('favoritas',i.id,{favorita:!f,por:S.yo}),text:f?'Quitar de favoritas':'Marcar favorita'})))}))]}
 function barras(titulo,filas,lectura){const max=Math.max(...filas.map(f=>f[1]),1);return caja($('h2',{text:titulo}),filas.map(f=>$('div',{class:'barra'+(f[2]?' alt':'')},$('span',{text:f[0]}),$('span',{},$('i',{style:'width:'+(100*f[1]/max)+'%'})),$('span',{text:f[3]??f[1].toLocaleString('es-CO')}))),$('small',{text:lectura}))}
+const NUM=['vistas','me_gusta','guardados','compartidos','comentarios','seguidores_nuevos'],ETQ={vistas:'Vistas',me_gusta:'Me gusta',guardados:'Guardados',compartidos:'Compartidos',comentarios:'Comentarios',seguidores_nuevos:'Seguidores nuevos'};
+const RF={pauta:false};
+function resultadosReales(){
+  const publicables=D.piezas.concat(D.luma.filter(x=>false)),sel=$('select',{id:'rs-pieza','aria-label':'Pieza',onchange:e=>borrador['rs-pieza']=e.target.value},$('option',{value:'',text:'¿Qué pieza publicaste?'}),publicables.map(p=>$('option',{value:p.id,selected:borrador['rs-pieza']===p.id,text:p.titulo})));
+  const fecha=(k,etq)=>{const e=campo(k,etq,'input');e.type='date';e.title=etq;return $('label',{},etq+': ',e)};
+  const num=k=>{const e=campo('rs-'+k,ETQ[k],'input');e.type='number';e.min=0;e.style.width='130px';return e};
+  const guardarR=async()=>{
+    const p=D.piezas.find(x=>x.id===borrador['rs-pieza']);
+    if(!p){S.error='Elige la pieza.';return pintar()}
+    const n={};for(const k of NUM){const v=borrador['rs-'+k];n[k]=v===undefined||v===''?null:Math.max(0,Math.round(+v))}
+    if(NUM.every(k=>n[k]===null)){S.error='Escribe al menos una cifra.';return pintar()}
+    if(await guardar('resultados','r'+Date.now()+Math.random().toString(36).slice(2,6),{pieza:p.id,titulo:p.titulo,publicada:borrador['rs-pub']||'',medida_el:borrador['rs-med']||hoy(),...n,con_pauta:RF.pauta,nota:(borrador['rs-nota']||'').slice(0,500),por:S.yo,fecha:new Date().toISOString()})){NUM.forEach(k=>borrador['rs-'+k]='');borrador['rs-nota']='';RF.pauta=false;pintar()}};
+  const filas=S.resultados.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  return caja($('h2',{text:'Resultados de lo publicado'}),
+    $('small',{text:'Escribe solo cifras reales de Instagram (en Estadísticas). Dotty las usa para proponer ideas y aprender qué funciona. Con pocas piezas son solo pistas.'}),
+    sel,$('div',{class:'junto'},fecha('rs-pub','Se publicó el'),fecha('rs-med','Cifras tomadas el')),
+    $('div',{class:'junto'},NUM.map(num)),
+    $('label',{class:'junto'},$('input',{type:'checkbox',id:'rs-pauta',checked:RF.pauta,onchange:e=>{RF.pauta=e.target.checked}}),$('span',{text:'Tuvo pauta (dinero pagado)'})),
+    campo('rs-nota','Nota (opcional)'),
+    $('div',{},$('button',{class:'fuerte',disabled:!S.puede,onclick:guardarR,text:'Guardar resultados'})),
+    filas.length>0&&$('div',{class:'pila'},filas.map(r=>$('div',{class:'escena'},$('b',{text:r.medida_el||''}),$('div',{},$('b',{text:r.titulo+(r.con_pauta?' · con pauta':'')}),$('br'),$('small',{text:NUM.filter(k=>r[k]!=null).map(k=>ETQ[k]+': '+Number(r[k]).toLocaleString('es-CO')).join(' · ')+(r.nota?' — '+r.nota:'')}))))));
+}
 function metricas(){
   const pilares=[...new Set(D.piezas.map(p=>p.pilar))];
   const reac=[['24 sep 25, pauta',334000,40,1],['11 sep 25, pauta',238000,15,1],['29 sep 25, pauta',170000,16,1],['2 sep 25, pauta',158000,15,1],['27 ene 26',81100,17,0],['17 sep 25',62000,33,0]];
@@ -293,6 +315,7 @@ function metricas(){
     caja($('h2',{text:'Lo próximo por revisar'}),proximas.map(p=>{const n=dias(p.fecha_limite_revision);return $('div',{class:'junto'},chip(n<0?'Vencida':n===0?'Hoy':'En '+n+' días',n<=3?'riesgo':''),$('span',{text:p.titulo}))})),
     barras('Me gusta por cada 10.000 vistas',reac.map(r=>[r[0],r[2]/r[1]*10000,r[3],(r[2]/r[1]*10000).toFixed(1)]),'En dorado, reels con pauta: muchas vistas y poca reacción. Seis reels de Viena Kids observados el 30 nov 2026.'),
     barras('Mediana de vistas por reel',[['Viena Kids sin 4 pautados',5055,1],['Dentilandia',1894],['Dental Planet',1876],['Sunshine Land',1832],['Smile House',1395],['Odontoss',1140],['Mamá, Dientes y Leche',963],['The Super Dentists',880],['Expedition',492],['DentiKIDS',246]],'12 reels por cuenta (25 en Viena Kids), de periodos distintos y quizá con pauta. Orientativo.'),
+    resultadosReales(),
     caja($('h2',{text:'Reels de prueba'}),$('div',{text:'Aún no hay pruebas. Aquí se compararán las versiones A y B por compartidos y guardados.'})))];
 }
 /* ---------- Editar: subir, pedir edición y descargar ---------- */
@@ -325,8 +348,8 @@ async function pedirEdicion(){
   try{
     const archivos=[];
     if(!F.carpeta)for(let i=0;i<F.archivos.length;i++)archivos.push(await subir(F.archivos[i],i+1,F.archivos.length));
-    const ok=await guardar('pedidos',nuevoId(),{pieza:nueva?'':F.pieza,titulo,nota:(borrador['ed-nota']||'').trim().slice(0,2000),archivos,en_carpeta:F.carpeta,autorizacion:true,estado:'en_cola',por:S.yo,fecha:new Date().toISOString()});
-    if(ok){S.form={pieza:'',archivos:[],carpeta:false,permiso:false,enviando:''};borrador['ed-nota']=borrador['ed-titulo']=''}
+    const ok=await guardar('pedidos',nuevoId(),{pieza:nueva?'':F.pieza,titulo,nota:(borrador['ed-nota']||'').trim().slice(0,2000),archivos,en_carpeta:F.carpeta,autorizacion:true,extras:Object.keys(F.extras).filter(k=>F.extras[k]),estado:'en_cola',por:S.yo,fecha:new Date().toISOString()});
+    if(ok){S.form={pieza:'',archivos:[],carpeta:false,permiso:false,enviando:'',extras:{}};borrador['ed-nota']=borrador['ed-titulo']=''}
   }catch(e){S.error='No se pudo subir ('+(e.code||'error')+'). Revisa tu conexión e inténtalo de nuevo.'}
   S.form.enviando='';pintar();
 }
@@ -397,6 +420,7 @@ function editar(){
         $('button',{disabled:ocupado,'aria-label':'Quitar '+f.name,onclick:()=>{F.archivos.splice(i,1);pintar()},text:'Quitar'}))),
       casilla('carpeta','Ya puse los videos en la carpeta de OneDrive de esta pieza (sirve para .MOV o archivos muy pesados).'),
       campo('ed-nota','Cómo lo quieres (opcional): qué resaltar, qué quitar, música…'),
+      $('div',{},$('small',{text:'Sacar también de este video (opcional):'}),$('div',{class:'junto'},[['tiktok','Versión TikTok'],['carrusel','Carrusel'],['historias','Historias'],['varianteB','Variante B del gancho']].map(([k,t])=>$('label',{class:'junto'},$('input',{type:'checkbox',id:'ex-'+k,checked:!!F.extras[k],onchange:e=>{F.extras[k]=e.target.checked}}),$('span',{text:t}))))),
       casilla('permiso','Tengo autorización de las personas que aparecen. Si hay niños, es por escrito y de sus padres.'),
       $('div',{},$('button',{class:'fuerte',disabled:ocupado||!S.puede,onclick:pedirEdicion,text:ocupado?'Subiendo…':'✨ Editar'})),
       ocupado&&$('div',{class:'aviso',role:'status',text:F.enviando}))
@@ -431,6 +455,7 @@ async function conectar(){
   db.collection('decisiones').onSnapshot(q=>{clearTimeout(reloj);aviso(S.puede?'Prototipo: tus decisiones se guardan y las ve quien tenga acceso.':'Puedes mirar, pero tu acceso no permite aprobar ni comentar.');S.decisiones={};q.docs.forEach(d=>S.decisiones[d.id]=d.data());pintar();nombrar(q.docs.flatMap(d=>(d.data().historial||[]).map(h=>h.por)))},falla);
   db.collection('comentarios').onSnapshot(q=>{S.comentarios=q.docs.map(d=>({...d.data(),id:d.id}));pintar();nombrar(S.comentarios.map(x=>x.por))},falla);
   db.collection('pedidos').onSnapshot(q=>{S.pedidos=q.docs.map(d=>({...d.data(),id:d.id}));pintar()},falla);
+  db.collection('resultados').onSnapshot(q=>{S.resultados=q.docs.map(d=>({...d.data(),id:d.id}));pintar()},falla);
   db.collection('favoritas').onSnapshot(q=>{S.favoritas={};q.docs.forEach(d=>S.favoritas[d.id]=d.data());pintar()},falla);
 }
 function leerHash(){const[v,x]=location.hash.slice(1).split('.');if(HASH[v])S.tab=HASH[v];if(x==='mes')S.modo='mes';if(x==='primer')S.pieza=D.piezas[1].id}

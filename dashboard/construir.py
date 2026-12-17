@@ -120,6 +120,8 @@ for p in cal["piezas"]:
             shutil.copy(f, media / f.name)
             p["media"][clave] = "media/" + f.name
     d = next((R / "05-video/originales").glob(p["id"] + "_*"), None)
+    g = next((R / "05-video/guias-grabacion").glob(p["id"] + "_*_guia.md"), None)
+    p["guia"] = leer(g) if g else ""
     p["carpeta"] = d.relative_to(R).as_posix() if d else ""
     p["clips"] = len([f for f in d.iterdir() if f.suffix.lower() in (".mp4", ".mov")]) if d else 0
 
